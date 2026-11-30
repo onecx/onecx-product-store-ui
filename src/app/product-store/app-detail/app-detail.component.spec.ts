@@ -2,9 +2,9 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { FormControl, FormGroup, Validators } from '@angular/forms'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { BehaviorSubject, of, throwError } from 'rxjs'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 
 import { ConfigurationService, PortalMessageService, UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import {
   MicrofrontendsAPIService,
@@ -140,14 +140,14 @@ describe('AppDetailComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        AppDetailComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [AppDetailComponent],
+      providers: [
+        provideNoopAnimations(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      providers: [provideNoopAnimations()]
+        })
+      ]
     })
       .overrideComponent(AppDetailComponent, {
         add: {

@@ -2,13 +2,13 @@ import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angul
 import { Location } from '@angular/common'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
+import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { provideRouter, Router } from '@angular/router'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { BehaviorSubject, of, throwError } from 'rxjs'
 
 import { ConfigurationService, PortalMessageService, UserService } from '@onecx/angular-integration-interface'
 import { SlotService } from '@onecx/angular-remote-components'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { PermissionService } from '@onecx/angular-utils'
 
 import { Product, ProductsAPIService, ImagesInternalAPIService } from 'src/app/shared/generated'
@@ -87,17 +87,15 @@ describe('ProductDetailComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ProductDetailComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [ProductDetailComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         provideNoopAnimations(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         provideRouter([{ path: '', component: ProductDetailComponent }]),
         { provide: Location, useValue: locationSpy },
         { provide: SlotService, useValue: mockSlotService }

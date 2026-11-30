@@ -2,14 +2,10 @@ import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angul
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { Router, ActivatedRoute } from '@angular/router'
-import { BehaviorSubject, of, throwError } from 'rxjs'
 import { TranslateService } from '@ngx-translate/core'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { Table } from 'primeng/table'
+import { BehaviorSubject, of, throwError } from 'rxjs'
 
-import { PortalMessageService, UserService } from '@onecx/angular-integration-interface'
-import { PortalPageComponent } from '@onecx/angular-utils'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import {
   AngularAcceleratorModule,
   DataSortDirection,
@@ -17,10 +13,13 @@ import {
   RowListGridData,
   SearchHeaderComponent
 } from '@onecx/angular-accelerator'
+import { PortalMessageService, UserService } from '@onecx/angular-integration-interface'
+import { provideNoopAnimations } from '@angular/platform-browser/animations'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+import { PortalPageComponent } from '@onecx/angular-utils'
 
 import { Product, ProductsAPIService, SlotsAPIService, SlotPageResult, Slot } from 'src/app/shared/generated'
 import { ONECX_MOCK_COMPONENTS } from 'src/app/shared/onecx-mock-components'
-
 import { SlotData, SlotSearchComponent } from './slot-search.component'
 
 const products: Product[] = [
@@ -113,17 +112,15 @@ describe('SlotSearchComponent', () => {
   beforeEach(waitForAsync(() => {
     routerSpy.navigate.and.returnValue(Promise.resolve(true))
     TestBed.configureTestingModule({
-      imports: [
-        SlotSearchComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [SlotSearchComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         provideNoopAnimations(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: Router, useValue: routerSpy },
         { provide: ActivatedRoute, useValue: routeMock }
       ]

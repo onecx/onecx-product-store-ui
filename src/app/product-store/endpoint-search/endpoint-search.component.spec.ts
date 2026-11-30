@@ -4,12 +4,12 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { FormControl, FormGroup } from '@angular/forms'
 import { Router, ActivatedRoute } from '@angular/router'
 import { BehaviorSubject, of, throwError } from 'rxjs'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 
 import { BreadcrumbService, DataSortDirection } from '@onecx/angular-accelerator'
 
 import { UserService } from '@onecx/angular-integration-interface'
-import { Utils } from 'src/app/shared/utils'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+import { PermissionService } from '@onecx/angular-utils'
 
 import {
   MicrofrontendAbstract,
@@ -18,8 +18,8 @@ import {
   ProductAbstract,
   ProductsAPIService
 } from 'src/app/shared/generated'
+import { Utils } from 'src/app/shared/utils'
 import { EndpointSearchComponent, MfeEndpoint, ProductSearchCriteriaControls } from './endpoint-search.component'
-import { PermissionService } from '@onecx/angular-utils'
 
 const searchCriteriaForm = new FormGroup<ProductSearchCriteriaControls>({
   productDisplayName: new FormControl<string | null>(null),
@@ -159,16 +159,14 @@ describe('EndpointSearchComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        EndpointSearchComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [EndpointSearchComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: Router, useValue: routerSpy },
         { provide: ActivatedRoute, useValue: routeMock }
       ]

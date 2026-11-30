@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { Microfrontend, Microservice } from 'src/app/shared/generated'
 import { AppInternComponent } from './app-intern.component'
@@ -21,12 +21,12 @@ describe('AppInternComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        AppInternComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [AppInternComponent],
+      providers: [
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
+        })
       ]
     }).compileComponents()
   }))
