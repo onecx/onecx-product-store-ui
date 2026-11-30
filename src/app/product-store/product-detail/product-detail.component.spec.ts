@@ -454,6 +454,13 @@ describe('ProductDetailComponent', () => {
 
       expect(component.selectedTabIndex).toEqual('0')
     })
+
+    it('should use first tab when onTabChange receives undefined', () => {
+      component.onTabChange(undefined, product)
+
+      expect(component.selectedTabIndex).toEqual('0')
+      expect(component.productUseLoadingState()).toBe('initial')
+    })
   })
 
   describe('action buttons', () => {

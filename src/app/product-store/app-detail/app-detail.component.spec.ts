@@ -618,6 +618,9 @@ describe('AppDetailComponent', () => {
 
       component.onTabChange('2')
       expect(component.selectedTabIndex).toBe('2')
+
+      component.onTabChange(undefined)
+      expect(component.selectedTabIndex).toBe('0')
     })
   })
 
