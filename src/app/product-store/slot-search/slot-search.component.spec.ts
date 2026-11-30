@@ -14,7 +14,6 @@ import {
   SearchHeaderComponent
 } from '@onecx/angular-accelerator'
 import { PortalMessageService, UserService } from '@onecx/angular-integration-interface'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { PortalPageComponent } from '@onecx/angular-utils'
 
@@ -116,7 +115,6 @@ describe('SlotSearchComponent', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideNoopAnimations(),
         provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')

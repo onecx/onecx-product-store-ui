@@ -8,6 +8,7 @@ import { BehaviorSubject, of, throwError } from 'rxjs'
 import { BreadcrumbService, DataSortDirection, FilterType } from '@onecx/angular-accelerator'
 import { UserService } from '@onecx/angular-integration-interface'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
+import { PermissionService } from '@onecx/angular-utils'
 
 import {
   MicrofrontendAbstract,
@@ -18,8 +19,6 @@ import {
   MicroservicesAPIService
 } from 'src/app/shared/generated'
 import { AppAbstract, AppType, AppSearchComponent, AppSearchCriteria } from './app-search.component'
-import { PermissionService } from '@onecx/angular-utils'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 
 const form = new FormGroup<AppSearchCriteria>({
   appName: new FormControl<string | null>(null, Validators.minLength(2)),
@@ -84,7 +83,6 @@ describe('AppSearchComponent', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideNoopAnimations(),
         provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')

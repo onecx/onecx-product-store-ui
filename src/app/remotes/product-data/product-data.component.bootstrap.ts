@@ -1,6 +1,6 @@
 import { importProvidersFrom } from '@angular/core'
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
-import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations'
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { provideRouter } from '@angular/router'
 import { provideMissingTranslationHandler, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core'
 
@@ -22,7 +22,6 @@ import { OneCXProductDataComponent } from './product-data.component'
 bootstrapRemoteComponent(OneCXProductDataComponent, 'ocx-product-data-component', environment.production, [
   provideHttpClient(withInterceptorsFromDi()),
   importProvidersFrom(AngularAcceleratorModule, AngularAuthModule, BrowserAnimationsModule),
-  provideAnimations(),
   ...provideAngularUtils(),
   ...provideTranslationConnectionService(),
   provideThemeConfig(),

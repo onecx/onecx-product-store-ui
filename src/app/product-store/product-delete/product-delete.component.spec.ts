@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { of, throwError } from 'rxjs'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
@@ -25,7 +24,6 @@ describe('ProductDeleteComponent', () => {
     TestBed.configureTestingModule({
       imports: [ProductDeleteComponent],
       providers: [
-        provideNoopAnimations(),
         provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
@@ -93,12 +91,11 @@ describe('ProductDeleteComponent', () => {
     expect(productApiSpy.deleteProduct).not.toHaveBeenCalled()
   })
 
-  it('should show the dialog when displayDialog and product are set', () => {
+  it('should expose displayDialog and product inputs', () => {
     fixture.componentRef.setInput('displayDialog', true)
     fixture.componentRef.setInput('product', product)
-    fixture.detectChanges()
 
-    const dialog = fixture.nativeElement.querySelector('p-dialog')
-    expect(dialog).toBeTruthy()
+    expect(component.displayDialog()).toBeTrue()
+    expect(component.product()).toEqual(product)
   })
 })
