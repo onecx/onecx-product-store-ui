@@ -186,8 +186,8 @@ export class SlotDetailComponent implements OnInit {
     if (this.currentSlot) this.currentSlot.undeployed = val
   }
 
-  public onTabChange(tabValue: string | number) {
-    this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : tabValue
+  public onTabChange(tabValue: string | number | undefined) {
+    this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : (tabValue ?? '0')
   }
 
   public onSave() {

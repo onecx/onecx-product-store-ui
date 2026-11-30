@@ -372,8 +372,8 @@ export class AppDetailComponent implements OnInit {
     if (this.ms) this.ms.undeployed = val
   }
 
-  public onTabChange(tabValue: string | number) {
-    this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : tabValue
+  public onTabChange(tabValue: string | number | undefined) {
+    this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : (tabValue ?? '0')
   }
 
   public onSave() {

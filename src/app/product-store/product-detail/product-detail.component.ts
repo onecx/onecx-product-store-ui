@@ -136,9 +136,9 @@ export class ProductDetailComponent implements OnInit {
     ])
     this.onTabChange(tabMap.get(this.uriFragment ?? 'props') ?? 0, product)
   }
-  public onTabChange(tabValue: string | number, product?: Product): void {
+  public onTabChange(tabValue: string | number | undefined, product?: Product): void {
     if (product) {
-      this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : tabValue
+      this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : (tabValue ?? '0')
       if (this.selectedTabIndex === '2') this.startGettingProductUseData(product)
     } else this.selectedTabIndex = '0'
   }
