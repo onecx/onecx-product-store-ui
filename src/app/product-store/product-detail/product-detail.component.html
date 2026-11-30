@@ -59,19 +59,13 @@
           <!-- main tab with loading and messages - always shown-->
           <div class="p-3">
             @if (loading) {
-              <p-message
-                id="ps_product_detail_loading_message"
-                severity="info"
-                styleClass="w-fit"
-                [text]="'ACTIONS.LOADING' | translate"
-              ></p-message>
+              <p-message id="ps_product_detail_loading_message" severity="info" styleClass="w-fit">{{
+                'ACTIONS.LOADING' | translate
+              }}</p-message>
             } @else if (exceptionKey) {
-              <p-message
-                id="ps_product_detail_error_message"
-                severity="error"
-                styleClass="w-fit"
-                [text]="exceptionKey | translate"
-              ></p-message>
+              <p-message id="ps_product_detail_error_message" severity="error" styleClass="w-fit">{{
+                exceptionKey | translate
+              }}</p-message>
             } @else if (product) {
               <app-product-props
                 [product]="product"

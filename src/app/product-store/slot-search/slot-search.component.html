@@ -68,12 +68,9 @@
         <!-- INFO -->
         <div id="ps_endpoint_search_header-left">
           @if (exceptionKey) {
-            <p-message
-              id="ps_endpoint_search_error_message"
-              severity="error"
-              styleClass="w-fit"
-              [text]="exceptionKey | translate"
-            ></p-message>
+            <p-message id="ps_endpoint_search_error_message" severity="error" styleClass="w-fit">{{
+              exceptionKey | translate
+            }}</p-message>
           } @else {
             <!-- QUICK FILTER -->
             <div></div>

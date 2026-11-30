@@ -491,12 +491,9 @@
         <p-tabpanel value="2">
           <div class="flex flex-column row-gap-2">
             @if (endpoints.length === 1 && allowEditing()) {
-              <p-message
-                id="ps_app_detail_endpoint_info_message"
-                styleClass="w-fit"
-                severity="info"
-                [text]="'ENDPOINT.CELL_EDITING_MESSAGE' | translate"
-              ></p-message>
+              <p-message id="ps_app_detail_endpoint_info_message" styleClass="w-fit" severity="info">{{
+                'ENDPOINT.CELL_EDITING_MESSAGE' | translate
+              }}</p-message>
             }
             <p-table #endpointTable [value]="endpoints" class="mt-2">
               <ng-template pTemplate="header">

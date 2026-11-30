@@ -96,12 +96,9 @@
       <ng-template #topCenter>
         <div class="flex flex-wrap flex-row justify-content-between align-items-center gap-2">
           @if (exceptionKey) {
-            <p-message
-              id="ps_app_search_criteria_error_message"
-              styleClass="w-fit"
-              severity="error"
-              [text]="exceptionKey | translate"
-            ></p-message>
+            <p-message id="ps_app_search_criteria_error_message" styleClass="w-fit" severity="error">{{
+              exceptionKey | translate
+            }}</p-message>
           } @else {
             <!-- QUICK Filter -->
             <p-selectButton
