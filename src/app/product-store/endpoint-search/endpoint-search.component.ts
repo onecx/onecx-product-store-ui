@@ -145,7 +145,7 @@ export class EndpointSearchComponent implements OnInit {
    *  SEARCHING
    */
   // Prepare criteria for product and mfe search
-  private prepareSearchCriteria(): { productCriteria: {}; mfeCriteria: {} } {
+  private prepareSearchCriteria(): { productCriteria: ProductSearchCriteria; mfeCriteria: MfeAndMsSearchCriteria } {
     const applicationName = this.searchCriteriaForm.controls['productDisplayName'].value?.trim()
     const microfrontendName = this.searchCriteriaForm.controls['microfrontendName'].value?.trim()
 

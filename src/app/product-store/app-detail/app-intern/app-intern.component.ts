@@ -53,9 +53,11 @@ export class AppInternComponent {
       this.appForm.disable()
       if (this.mfe() || this.ms()) {
         this.setFormData()
-        this.changeMode() === 'EDIT'
-          ? this.appForm.get('undeployed')?.enable()
-          : this.appForm.get('undeployed')?.disable()
+        if (this.changeMode() === 'EDIT') {
+          this.appForm.get('undeployed')?.enable()
+        } else {
+          this.appForm.get('undeployed')?.disable()
+        }
       }
     })
   }

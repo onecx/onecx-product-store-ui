@@ -200,7 +200,11 @@ export class SlotDetailComponent implements OnInit {
       ...this.slotForm.value,
       undeployed: this.currentChangeMode() === 'EDIT' ? this.currentSlot?.undeployed : undefined
     } as Slot
-    this.currentChangeMode() === 'CREATE' ? this.createSlot() : this.updateSlot()
+    if (this.currentChangeMode() === 'CREATE') {
+      this.createSlot()
+    } else {
+      this.updateSlot()
+    }
   }
 
   /**

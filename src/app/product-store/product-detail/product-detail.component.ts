@@ -310,8 +310,13 @@ export class ProductDetailComponent implements OnInit {
   public onSaveProduct() {
     const internals = this.productInternComponent()?.onSave()
     const props = this.productPropsComponent()?.onSave()
-    if (props && internals)
-      this.changeMode === 'EDIT' ? this.updateProduct(props, internals) : this.createProduct(props, internals)
+    if (props && internals) {
+      if (this.changeMode === 'EDIT') {
+        this.updateProduct(props, internals)
+      } else {
+        this.createProduct(props, internals)
+      }
+    }
   }
 
   /** CHANGE execute */
