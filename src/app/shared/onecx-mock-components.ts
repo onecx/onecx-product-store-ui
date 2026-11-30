@@ -39,6 +39,7 @@ export class MockOcxSearchHeaderComponent {
   @Input() manualBreadcrumbs: any
   @Input() resetButtonAriaLabel: any
   @Input() resetButtonTooltip: any
+  @Input() ocxLoadingIndicator: boolean | undefined
 }
 
 @Component({
