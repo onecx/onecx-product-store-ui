@@ -54,9 +54,11 @@ export class SlotInternComponent {
       this.slotForm.disable()
       if (this.slot()) {
         this.setFormData()
-        this.changeMode() === 'EDIT'
-          ? this.slotForm.get('undeployed')?.enable()
-          : this.slotForm.get('undeployed')?.disable()
+        if (this.changeMode() === 'EDIT') {
+          this.slotForm.get('undeployed')?.enable()
+        } else {
+          this.slotForm.get('undeployed')?.disable()
+        }
       }
     })
   }

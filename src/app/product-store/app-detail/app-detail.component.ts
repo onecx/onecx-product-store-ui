@@ -372,8 +372,8 @@ export class AppDetailComponent implements OnInit {
     if (this.ms) this.ms.undeployed = val
   }
 
-  public onTabChange(tabValue: string | number) {
-    this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : tabValue
+  public onTabChange(tabValue: string | number | undefined) {
+    this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : (tabValue ?? '0')
   }
 
   public onSave() {
@@ -406,7 +406,11 @@ export class AppDetailComponent implements OnInit {
       this.mfe.classifications = Utils.convertToUniqueStringArray(this.formGroupMfe.controls['classifications'].value)
       this.mfe.endpoints = this.endpoints.filter((endpoint) => !(endpoint.name === '' && endpoint.path === ''))
     }
-    this.currentChangeMode() === 'CREATE' ? this.createMfe() : this.updateMfe()
+    if (this.currentChangeMode() === 'CREATE') {
+      this.createMfe()
+    } else {
+      this.updateMfe()
+    }
   }
   private saveMs() {
     this.ms = {
@@ -414,7 +418,11 @@ export class AppDetailComponent implements OnInit {
       id: this.ms?.id,
       undeployed: this.currentChangeMode() === 'EDIT' ? this.ms?.undeployed : undefined
     }
-    this.currentChangeMode() === 'CREATE' ? this.createMs() : this.updateMs()
+    if (this.currentChangeMode() === 'CREATE') {
+      this.createMs()
+    } else {
+      this.updateMs()
+    }
   }
   private createMfe() {
     this.mfeApi.createMicrofrontend({ createMicrofrontendRequest: this.mfe as CreateMicrofrontendRequest }).subscribe({

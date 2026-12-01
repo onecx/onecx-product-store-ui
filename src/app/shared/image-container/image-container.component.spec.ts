@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { of } from 'rxjs'
 
 import { AppStateService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+
 import { ImageContainerComponent } from './image-container.component'
 
 class MockAppStateService {
@@ -21,14 +22,15 @@ describe('ImageContainerComponent', () => {
     mockAppStateService = new MockAppStateService()
 
     TestBed.configureTestingModule({
-      imports: [
-        ImageContainerComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [ImageContainerComponent],
+      providers: [
+        provideHttpClient(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      providers: [provideHttpClient(), { provide: AppStateService, useValue: mockAppStateService }]
+        }),
+        { provide: AppStateService, useValue: mockAppStateService }
+      ]
     }).compileComponents()
   }))
 

@@ -2,11 +2,10 @@ import { TestBed } from '@angular/core/testing'
 import { AsyncPipe } from '@angular/common'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { of, throwError } from 'rxjs'
 
 import { RemoteComponentConfig } from '@onecx/angular-utils'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { ProductPageResult, Product, ProductAbstract, ProductsAPIService } from 'src/app/shared/generated'
 import { OneCXProductDataComponent } from './product-data.component'
@@ -38,18 +37,18 @@ describe('OneCXProductDataComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [
-        TranslateTestingModule.withTranslations({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations()]
+        })
+      ]
     })
       .overrideComponent(OneCXProductDataComponent, {
         set: {
-          imports: [TranslateTestingModule, AsyncPipe],
+          imports: [AsyncPipe],
           providers: [{ provide: ProductsAPIService, useValue: productAPISpy }]
         }
       })

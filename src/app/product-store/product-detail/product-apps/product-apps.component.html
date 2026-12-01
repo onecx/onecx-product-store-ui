@@ -1,27 +1,18 @@
 <div class="p-3 pt-0">
   @let details = productDetails$ | async;
   @if (loading) {
-    <p-message
-      id="ps_product_apps_loading"
-      severity="info"
-      styleClass="mt-3 w-fit"
-      [text]="'ACTIONS.LOADING' | translate"
-    ></p-message>
+    <p-message id="ps_product_apps_loading" severity="info" styleClass="mt-3 w-fit">{{
+      'ACTIONS.LOADING' | translate
+    }}</p-message>
   } @else if (exceptionKey) {
-    <p-message
-      id="ps_product_apps_exception"
-      severity="error"
-      styleClass="mt-3 w-fit"
-      [text]="exceptionKey | translate"
-    ></p-message>
+    <p-message id="ps_product_apps_exception" severity="error" styleClass="mt-3 w-fit">{{
+      exceptionKey | translate
+    }}</p-message>
   } @else if (details) {
     @if (!hasComponents) {
-      <p-message
-        id="ps_product_apps_no_data"
-        severity="info"
-        styleClass="mt-3 w-fit"
-        [text]="'ACTIONS.SEARCH.NOT_FOUND' | translate"
-      ></p-message>
+      <p-message id="ps_product_apps_no_data" severity="info" styleClass="mt-3 w-fit">{{
+        'ACTIONS.SEARCH.NOT_FOUND' | translate
+      }}</p-message>
     }
     <div class="flex flex-column gap-2">
       @if (details.microfrontends && details.microfrontends.length > 0) {

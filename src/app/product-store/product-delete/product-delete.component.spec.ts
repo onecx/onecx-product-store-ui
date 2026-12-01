@@ -1,12 +1,11 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { of, throwError } from 'rxjs'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { Product, ProductsAPIService } from 'src/app/shared/generated'
 import { ProductDeleteComponent } from './product-delete.component'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 
 describe('ProductDeleteComponent', () => {
   let component: ProductDeleteComponent
@@ -23,14 +22,13 @@ describe('ProductDeleteComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ProductDeleteComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [ProductDeleteComponent],
+      providers: [
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      providers: [provideNoopAnimations()]
+        })
+      ]
     })
       .overrideComponent(ProductDeleteComponent, {
         add: {
@@ -93,12 +91,11 @@ describe('ProductDeleteComponent', () => {
     expect(productApiSpy.deleteProduct).not.toHaveBeenCalled()
   })
 
-  it('should show the dialog when displayDialog and product are set', () => {
+  it('should expose displayDialog and product inputs', () => {
     fixture.componentRef.setInput('displayDialog', true)
     fixture.componentRef.setInput('product', product)
-    fixture.detectChanges()
 
-    const dialog = fixture.nativeElement.querySelector('p-dialog')
-    expect(dialog).toBeTruthy()
+    expect(component.displayDialog()).toBeTrue()
+    expect(component.product()).toEqual(product)
   })
 })

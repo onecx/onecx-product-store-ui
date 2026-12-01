@@ -572,17 +572,29 @@ export class SlotSearchComponent implements OnInit {
   }
   public onToggleFilterSlotState(ev: MouseEvent, filterOptions: any) {
     ev.stopPropagation()
-    this.filterPanelSlotStateVisible ? filterOptions.hide() : filterOptions.show()
+    if (this.filterPanelSlotStateVisible) {
+      filterOptions.hide()
+    } else {
+      filterOptions.show()
+    }
   }
   public onToggleFilterSlotName(ev: MouseEvent, filterOptions: any, icon?: HTMLElement) {
     ev.stopPropagation()
     if (icon?.className && icon.className === 'pi pi-filter-slash') this.onFilterChange('', icon)
-    this.filterPanelSlotNameVisible ? filterOptions.hide() : filterOptions.show()
+    if (this.filterPanelSlotNameVisible) {
+      filterOptions.hide()
+    } else {
+      filterOptions.show()
+    }
   }
   public onToggleFilterProduct(ev: MouseEvent, filterOptions: any, icon?: HTMLElement) {
     ev.stopPropagation()
     if (icon?.className && icon.className === 'pi pi-filter-slash') this.onFilterChange('', icon)
-    this.filterPanelProductVisible ? filterOptions.hide() : filterOptions.show()
+    if (this.filterPanelProductVisible) {
+      filterOptions.hide()
+    } else {
+      filterOptions.show()
+    }
   }
   public onResetFilterIcons(val: string, fields: string[]) {
     if (val) {

@@ -52,7 +52,11 @@ export class ProductInternComponent {
     effect(() => {
       if (this.product()) {
         this.setFormData()
-        this.editMode() ? this.formGroup.get('undeployed')?.enable() : this.formGroup.get('undeployed')?.disable()
+        if (this.editMode()) {
+          this.formGroup.get('undeployed')?.enable()
+        } else {
+          this.formGroup.get('undeployed')?.disable()
+        }
       } else {
         this.formGroup.reset()
       }

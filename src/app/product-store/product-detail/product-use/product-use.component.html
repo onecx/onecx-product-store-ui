@@ -1,29 +1,20 @@
 <div class="p-3">
   @if (isComponentDefined() === false) {
-    <p-message
-      id="ps_product_detail_use_missing_component_message"
-      styleClass="w-fit"
-      severity="info"
-      [text]="'PRODUCT.WORKSPACES_USING_PRODUCT.MISSING_COMPONENT' | translate"
-    ></p-message>
+    <p-message id="ps_product_detail_use_missing_component_message" styleClass="w-fit" severity="info">{{
+      'PRODUCT.WORKSPACES_USING_PRODUCT.MISSING_COMPONENT' | translate
+    }}</p-message>
   } @else {
     @let loadingState = useLoadingState();
     @if (loadingState === 'loading' || loadingState === 'timeout') {
-      <p-message
-        id="ps_product_detail_use_loading_message"
-        styleClass="w-fit"
-        severity="warn"
-        [text]="'PRODUCT.WORKSPACES_USING_PRODUCT.' + loadingState.toUpperCase() | translate"
-      ></p-message>
+      <p-message id="ps_product_detail_use_loading_message" styleClass="w-fit" severity="warn">{{
+        'PRODUCT.WORKSPACES_USING_PRODUCT.' + loadingState.toUpperCase() | translate
+      }}</p-message>
     } @else if (loadingState === 'ready') {
       @let workSpaces = workspaces();
       @if (workSpaces?.length === 0) {
-        <p-message
-          id="ps_product_detail_use_unused_message"
-          styleClass="w-fit"
-          severity="info"
-          [text]="'PRODUCT.WORKSPACES_USING_PRODUCT.UNUSED' | translate"
-        ></p-message>
+        <p-message id="ps_product_detail_use_unused_message" styleClass="w-fit" severity="info">{{
+          'PRODUCT.WORKSPACES_USING_PRODUCT.UNUSED' | translate
+        }}</p-message>
       } @else {
         {{ 'PRODUCT.WORKSPACES_USING_PRODUCT.USED' | translate }}
         <ul class="ml-0 mt-2">

@@ -1,13 +1,12 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { of, throwError } from 'rxjs'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { Slot, SlotsAPIService } from 'src/app/shared/generated'
-
-import { SlotData } from '../slot-search/slot-search.component'
 import { SlotDeleteComponent } from './slot-delete.component'
+import { SlotData } from '../slot-search/slot-search.component'
 
 describe('SlotDeleteComponent', () => {
   let component: SlotDeleteComponent
@@ -25,12 +24,12 @@ describe('SlotDeleteComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        SlotDeleteComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [SlotDeleteComponent],
+      providers: [
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
+        })
       ]
     })
       .overrideComponent(SlotDeleteComponent, {

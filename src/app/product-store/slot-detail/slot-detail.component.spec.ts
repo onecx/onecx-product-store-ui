@@ -2,9 +2,9 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { FormControl, FormGroup, Validators } from '@angular/forms'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { BehaviorSubject, of, throwError } from 'rxjs'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 
 import { ConfigurationService, PortalMessageService, UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { SlotsAPIService, Slot } from 'src/app/shared/generated'
 import { SlotDetailComponent, SlotForm } from './slot-detail.component'
@@ -53,16 +53,13 @@ describe('SlotDetailComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [
-        SlotDetailComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [SlotDetailComponent],
       providers: [
         provideNoopAnimations(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: ConfigurationService, useValue: configServiceSpy },
         { provide: UserService, useValue: mockUserService }
       ]
@@ -341,6 +338,9 @@ describe('SlotDetailComponent', () => {
 
       component.onTabChange('2')
       expect(component.selectedTabIndex).toBe('2')
+
+      component.onTabChange(undefined)
+      expect(component.selectedTabIndex).toBe('0')
     })
   })
 })

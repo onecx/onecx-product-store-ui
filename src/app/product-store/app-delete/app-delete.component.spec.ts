@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { of, throwError } from 'rxjs'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { MicrofrontendsAPIService, MicroservicesAPIService } from 'src/app/shared/generated'
 import { AppAbstract } from '../app-search/app-search.component'
@@ -35,12 +35,12 @@ describe('AppDeleteComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        AppDeleteComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [AppDeleteComponent],
+      providers: [
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
+        })
       ]
     })
       .overrideComponent(AppDeleteComponent, {
