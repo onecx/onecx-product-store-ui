@@ -102,7 +102,6 @@ export class ProductDetailComponent implements OnInit {
   public currentLogoUrl: string | undefined = undefined
   // data
   public product$: Observable<Product | undefined> = of({} as Product)
-  public product: Product | undefined = undefined
   public item4Delete: Product | undefined
 
   public readonly productPropsComponent = viewChild(ProductPropertyComponent)
@@ -195,8 +194,7 @@ export class ProductDetailComponent implements OnInit {
         console.error('getProductByName', err)
         return of(undefined)
       }),
-      finalize(() => (this.loading = false)),
-      takeUntilDestroyed(this.destroyRef)
+      finalize(() => (this.loading = false))
     )
   }
 
@@ -307,7 +305,6 @@ export class ProductDetailComponent implements OnInit {
   }
 
   public onSaveProduct() {
-    console.log('onSaveProduct called', this.changeMode)
     let internals: Partial<Product> | undefined = undefined
     if (this.changeMode !== 'EDIT') {
       internals = this.productInternComponent()?.onSave()
