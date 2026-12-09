@@ -179,7 +179,6 @@ export class ProductDetailComponent implements OnInit {
     this.loading = true
     this.product$ = this.productApi.getProductByName({ name: this.productName! }).pipe(
       tap((data: Product) => {
-        if (!data?.name) throw new Error('Product name is missing')
         this.preparePageAction(data)
       }),
       map((data: Product) => {
