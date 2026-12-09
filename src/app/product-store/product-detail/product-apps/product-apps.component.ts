@@ -103,7 +103,7 @@ export class ProductAppsComponent implements OnInit {
 
     // replaces ngOnChanges: signal inputs don't trigger it
     effect(() => {
-      if (this.product() && this.product()?.name) this.getProductDetails()
+      if (this.product()?.name) this.getProductDetails()
     })
   }
 
