@@ -245,9 +245,11 @@ describe('ProductDetailComponent', () => {
       component.productName = product.name
 
       component.ngOnInit()
+      component.product$.subscribe()
       tick()
 
-      expect(component.product?.id).toBe(product.id)
+      expect(component.loading).toBeFalse()
+      expect(component.productId).toBe(product.id)
     }))
 
     it('should get product onInit - failed: not found', fakeAsync(() => {
@@ -257,9 +259,9 @@ describe('ProductDetailComponent', () => {
       spyOn(console, 'error')
 
       component.ngOnInit()
+      component.product$.subscribe()
       tick()
 
-      expect(component.product).toBeUndefined()
       expect(component.exceptionKey).toEqual('EXCEPTIONS.HTTP_STATUS_' + errorResponse.status + '.PRODUCT')
       expect(console.error).toHaveBeenCalledWith('getProductByName', errorResponse)
     }))
@@ -448,7 +450,7 @@ describe('ProductDetailComponent', () => {
     })
 
     it('should behave correctly onTabChange: string index', () => {
-      component.onTabChange('1')
+      component.onTabChange('1', undefined)
 
       expect(component.selectedTabIndex).toEqual('0')
     })

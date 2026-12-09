@@ -85,10 +85,10 @@
   @let criteria = criteria$ | async;
   @if (criteria) {
     <div class="flex flex-row flex-wrap gap-4 align-items-center">
-      <p-floatlabel variant="on" class="flex-1">
+      <p-floatlabel variant="on" class="flex-grow-1">
         <p-autoComplete
           id="ps_product_detail_form_field_provider"
-          styleClass="w-full"
+          class="w-full"
           inputStyleClass="text-responsive"
           [dropdown]="true"
           [showClear]="true"
@@ -102,12 +102,12 @@
         ></p-autoComplete>
         <label for="ps_product_detail_form_field_provider">{{ 'PRODUCT.PROVIDER' | translate }}</label>
       </p-floatlabel>
-      <p-floatlabel variant="on" class="flex-1">
+      <p-floatlabel variant="on" class="flex-grow-1">
         <p-autoComplete
           id="ps_product_detail_form_field_classifications"
-          [styleClass]="'w-full' + (changeMode() === 'VIEW' ? ' hide-item-decoration' : '')"
+          [class]="'w-full' + (changeMode() === 'VIEW' ? ' hide-item-decoration' : '')"
           [inputStyleClass]="changeMode() === 'VIEW' ? 'hidden' : ''"
-          [panelStyleClass]="'w-full'"
+          panelStyleClass="w-full"
           [dropdown]="true"
           [multiple]="true"
           formControlName="classifications"
@@ -120,10 +120,10 @@
         ></p-autoComplete>
         <label for="ps_product_detail_form_field_classifications">{{ 'PRODUCT.CLASSIFICATIONS' | translate }}</label>
       </p-floatlabel>
-      <p-floatlabel variant="on" class="flex-1">
+      <p-floatlabel variant="on" class="flex-grow-1">
         <p-select
           id="ps_product_detail_form_field_icon_name"
-          styleClass="w-full min-w-min input-field-correction"
+          class="w-full min-w-min input-field-correction"
           formControlName="iconName"
           [options]="iconItems"
           [showClear]="true"
