@@ -109,6 +109,7 @@ export class ProductPropertyComponent {
         Validators.required,
         Validators.minLength(2),
         Validators.maxLength(255),
+        Validators.pattern('^[a-zA-Z0-9_-]+$'),
         productNameValidator()
       ]),
       displayName: new FormControl(null, [Validators.required, Validators.minLength(2), Validators.maxLength(255)]),

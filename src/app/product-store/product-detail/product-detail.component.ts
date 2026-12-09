@@ -2,7 +2,7 @@ import { Component, DestroyRef, EventEmitter, inject, OnInit, signal, viewChild 
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop'
 import { AsyncPipe, Location } from '@angular/common'
 import { ActivatedRoute, Router } from '@angular/router'
-import { catchError, Observable, of, finalize, map } from 'rxjs'
+import { catchError, Observable, of, finalize, map, tap } from 'rxjs'
 import { TranslateModule, TranslateService } from '@ngx-translate/core'
 
 import { FloatLabelModule } from 'primeng/floatlabel'
@@ -101,7 +101,7 @@ export class ProductDetailComponent implements OnInit {
   public selectedTabIndex = '0' // have to be a string, number does not work
   public currentLogoUrl: string | undefined = undefined
   // data
-  public product$: Observable<Product | undefined> = of(undefined)
+  public product$: Observable<Product | undefined> = of({} as Product)
   public product: Product | undefined = undefined
   public item4Delete: Product | undefined
 
@@ -110,7 +110,7 @@ export class ProductDetailComponent implements OnInit {
 
   constructor() {
     this.dateFormat = this.user.lang$.getValue() === 'de' ? 'dd.MM.yyyy HH:mm:ss' : 'M/d/yy, hh:mm:ss a'
-    this.productName = this.route.snapshot.paramMap.get('name')
+    this.productName = this.route.snapshot.paramMap.get('name') // ignores creation path '/new'
   }
 
   ngOnInit(): void {
@@ -134,9 +134,9 @@ export class ProductDetailComponent implements OnInit {
       ['apps', '1'],
       ['use', '2']
     ])
-    this.onTabChange(tabMap.get(this.uriFragment ?? 'props') ?? 0, product)
+    this.onTabChange(tabMap.get(this.uriFragment ?? 'props') ?? '0', product)
   }
-  public onTabChange(tabValue: string | number | undefined, product?: Product): void {
+  public onTabChange(tabValue: string | number | undefined, product: Product | null | undefined): void {
     if (product) {
       this.selectedTabIndex = typeof tabValue === 'number' ? tabValue.toString() : (tabValue ?? '0')
       if (this.selectedTabIndex === '2') this.startGettingProductUseData(product)
@@ -178,28 +178,26 @@ export class ProductDetailComponent implements OnInit {
   /** READ */
   private getProduct(): void {
     this.loading = true
-    this.productApi
-      .getProductByName({ name: this.productName! })
-      .pipe(
-        map((data: Product) => {
-          this.productId = data.id
-          this.currentLogoUrl = this.getLogoUrl(data)
-          this.goToTab(data)
-          data.classifications?.sort(Utils.sortByLocale)
-          return { ...data, classifications: data.classifications }
-        }),
-        catchError((err) => {
-          this.exceptionKey = 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.PRODUCT'
-          console.error('getProductByName', err)
-          return of(undefined)
-        }),
-        finalize(() => (this.loading = false)),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe((product: Product | undefined) => {
-        this.product = product
-        this.preparePageAction(product)
-      })
+    this.product$ = this.productApi.getProductByName({ name: this.productName! }).pipe(
+      tap((data: Product) => {
+        if (!data?.name) throw new Error('Product name is missing')
+        this.preparePageAction(data)
+      }),
+      map((data: Product) => {
+        this.productId = data.id
+        this.currentLogoUrl = this.getLogoUrl(data)
+        this.goToTab(data)
+        data.classifications?.sort(Utils.sortByLocale)
+        return { ...data, classifications: data.classifications }
+      }),
+      catchError((err) => {
+        this.exceptionKey = 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.PRODUCT'
+        console.error('getProductByName', err)
+        return of(undefined)
+      }),
+      finalize(() => (this.loading = false)),
+      takeUntilDestroyed(this.destroyRef)
+    )
   }
 
   public preparePageAction(product?: Product): void {
@@ -307,20 +305,25 @@ export class ProductDetailComponent implements OnInit {
     }
     if (['COPY', 'CREATE'].includes(this.changeMode)) this.onClose()
   }
+
   public onSaveProduct() {
-    const internals = this.productInternComponent()?.onSave()
+    console.log('onSaveProduct called', this.changeMode)
+    let internals: Partial<Product> | undefined = undefined
+    if (this.changeMode !== 'EDIT') {
+      internals = this.productInternComponent()?.onSave()
+    }
     const props = this.productPropsComponent()?.onSave()
-    if (props && internals) {
+    if (props) {
       if (this.changeMode === 'EDIT') {
         this.updateProduct(props, internals)
       } else {
-        this.createProduct(props, internals)
+        this.createProduct(props, internals) // CREATE, COPY
       }
     }
   }
 
   /** CHANGE execute */
-  private updateProduct(props: Partial<Product>, internals: Partial<Product>) {
+  private updateProduct(props: Partial<Product>, internals?: Partial<Product>) {
     if (this.productId)
       this.productApi
         .updateProduct({
@@ -336,7 +339,7 @@ export class ProductDetailComponent implements OnInit {
           error: (err) => this.displaySaveError(err)
         })
   }
-  private createProduct(props: Partial<Product>, internals: Partial<Product>) {
+  private createProduct(props: Partial<Product>, internals: Partial<Product> | undefined) {
     this.changeMode = 'CREATE'
     this.productApi
       .createProduct({
@@ -372,10 +375,10 @@ export class ProductDetailComponent implements OnInit {
     this.currentLogoUrl = this.getLogoUrl(product)
     // refresh the bound product so child components (props, apps, intern) display the saved data
     product.classifications?.sort(Utils.sortByLocale)
-    this.product = { ...product, classifications: product.classifications }
-    this.preparePageAction(this.product)
+    const prod = { ...product, classifications: product.classifications }
+    this.preparePageAction(prod)
     // update observable with response data
-    this.product$ = new Observable((sub) => sub.next(product))
+    this.product$ = new Observable((sub) => sub.next(prod))
   }
 
   public onDelete(product?: Product): void {

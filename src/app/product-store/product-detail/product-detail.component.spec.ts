@@ -448,7 +448,7 @@ describe('ProductDetailComponent', () => {
     })
 
     it('should behave correctly onTabChange: string index', () => {
-      component.onTabChange('1')
+      component.onTabChange('1', undefined)
 
       expect(component.selectedTabIndex).toEqual('0')
     })

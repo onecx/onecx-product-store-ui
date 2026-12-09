@@ -1,4 +1,5 @@
 <ocx-portal-page permission="PRODUCT#VIEW" helpArticleId="PAGE_PRODUCT_DETAIL">
+  @let product = product$ | async;
   <ocx-page-header
     [header]="product?.displayName"
     [subheader]="('DIALOG.DETAIL.SUBHEADER' | translate) + ': ' + ('ACTIONS.' + changeMode + '.LABEL' | translate)"
@@ -20,7 +21,7 @@
         >
           {{ 'DIALOG.TABS.PROPERTIES' | translate }}
         </p-tab>
-        @if (!loading && (product || changeMode === 'CREATE')) {
+        @if (!loading && (product?.name || changeMode === 'CREATE')) {
           <p-tab
             value="1"
             [disabled]="changeMode !== 'VIEW'"
@@ -72,13 +73,15 @@
                 [changeMode]="changeMode"
                 (currentLogoUrl)="currentLogoUrl = $event"
               ></app-product-props>
+            } @else {
+              hallo
             }
           </div>
         </p-tabpanel>
 
         <!-- optional tabs - only shown when product is loaded and not in create mode -->
         <p-tabpanel value="1">
-          @if (selectedTabIndex === '1') {
+          @if (selectedTabIndex === '1' && product) {
             <app-product-apps [product]="product" [changeMode]="changeMode"></app-product-apps>
           }
         </p-tabpanel>
@@ -92,11 +95,13 @@
         </p-tabpanel>
 
         <p-tabpanel value="3">
-          <app-product-intern
-            [product]="product"
-            [editMode]="changeMode === 'EDIT'"
-            [dateFormat]="dateFormat"
-          ></app-product-intern>
+          @if (selectedTabIndex === '3' && product) {
+            <app-product-intern
+              [product]="product"
+              [editMode]="changeMode === 'EDIT'"
+              [dateFormat]="dateFormat"
+            ></app-product-intern>
+          }
         </p-tabpanel>
       </p-tabpanels>
     </p-tabs>
