@@ -252,8 +252,8 @@
         <ng-template pTemplate="appNameIdTableCell" let-rowObject="rowObject">
           <a
             tabindex="0"
-            class="p-2 bookmark-link font-italic text-primary cursor-pointer"
             [id]="'ps_endpoint_search_table_row_' + rowObject['unique_id'] + '_app_name'"
+            class="p-2 bookmark-link no-underline font-italic text-primary cursor-pointer"
             (click)="onAppDetail($event, rowObject)"
             (keydown.enter)="onAppDetail($event, rowObject)"
             (keydown.space)="onAppDetail($event, rowObject)"
@@ -270,7 +270,7 @@
           <a
             tabindex="0"
             [id]="'ps_endpoint_search_table_row_' + rowObject['id'] + '_goto_product'"
-            class="bookmark-link font-italic text-primary cursor-pointer"
+            class="bookmark-link no-underline font-italic text-primary cursor-pointer"
             (click)="onGotoProduct($event, rowObject)"
             (keydown.enter)="onGotoProduct($event, rowObject)"
             (keydown.space)="onGotoProduct($event, rowObject)"
